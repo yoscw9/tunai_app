@@ -1,0 +1,7 @@
+{
+  "name": "tunaiApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
