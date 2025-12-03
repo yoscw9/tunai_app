@@ -1,0 +1,41 @@
+<ion-app>
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+
+  <!-- <ion-menu auto-hide="true" content-id="main-content">
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Navigasi</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <ion-list>
+        <ion-menu-toggle>
+          <ion-item routerLink="/home">
+            <ion-icon name="home" slot="start"></ion-icon>
+            <ion-label>Home</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+        <ion-menu-toggle>
+          <ion-item routerLink="/cart">
+            <ion-icon name="fast-food-outline" slot="start"></ion-icon>
+            <ion-label>Pesanan</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+    </ion-content>
+  </ion-menu> -->
+
+  <ion-tabs>
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="home">
+        <ion-icon name="home"></ion-icon>
+        <ion-label>Home</ion-label>
+      </ion-tab-button>
+      <ion-tab-button tab="cart">
+        <ion-icon name="cart"></ion-icon>
+        <ion-label>Pesanan</ion-label>
+      </ion-tab-button>
+    </ion-tab-bar>
+  </ion-tabs>
+</ion-app>

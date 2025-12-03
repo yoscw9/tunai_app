@@ -1,0 +1,29 @@
+/* Grid untuk menu */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); // default 2 kolom
+  gap: 12px;
+}
+
+/* Responsif: layar lebar jadi 6 kolom */
+@media (min-width: 500px) {
+  .menu-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Styling tambahan untuk kartu */
+ion-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+ion-card-title {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+ion-card-subtitle {
+  color: #666;
+  font-size: 0.9rem;
+}

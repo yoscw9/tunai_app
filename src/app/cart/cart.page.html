@@ -1,0 +1,171 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Pesanan Anda</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Tampilan Jika Keranjang Kosong -->
+  <ng-template #emptyCart>
+    <div class="ion-text-center ion-padding-top">
+      <ion-icon name="cart-outline" size="large" color="medium"></ion-icon>
+      <p class="ion-padding-top ion-text-medium">
+        Anda masih belum memiliki pesanan.
+      </p>
+    </div>
+  </ng-template>
+
+  <!-- Daftar Item di Keranjang -->
+  <ion-card *ngIf="items.length > 0; else emptyCart">
+    <ion-card-header>
+      <ion-label>Daftar Item ({{ items.length }})</ion-label>
+    </ion-card-header>
+
+    <ion-item *ngFor="let item of items">
+      <ion-label>
+        <h2>{{ item.name }}</h2>
+        <!-- Perlu disesuaikan dengan pipe di cart.page.ts jika ada -->
+        <p>{{ item.price | currency: "Rp " }}</p>
+      </ion-label>
+
+      <!-- Kontrol Kuantitas -->
+      <div slot="end" class="qty-controls">
+        <ion-button
+          (click)="decrease(item)"
+          fill="clear"
+          color="danger"
+          size="small"
+        >
+          <ion-icon name="remove-circle"></ion-icon>
+        </ion-button>
+        <span class="ion-padding-horizontal">{{ item.qty }}</span>
+        <ion-button
+          (click)="increase(item)"
+          fill="clear"
+          color="success"
+          size="small"
+        >
+          <ion-icon name="add-circle"></ion-icon>
+        </ion-button>
+
+        <!-- Tombol Hapus Item -->
+        <ion-button
+          (click)="removeItem(item.id!)"
+          fill="clear"
+          color="medium"
+          size="small"
+          class="ion-margin-start"
+        >
+          <ion-icon name="trash"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-item>
+  </ion-card>
+
+  <!-- Form Detail Pesanan (Hanya Muncul Jika items.length > 0) -->
+  <ion-card class="ion-margin-bottom" *ngIf="items.length > 0">
+    <ion-card-header>
+      <ion-label>Detail Pemesan & Pembayaran</ion-label>
+    </ion-card-header>
+    <ion-card-content>
+      <!-- Input Nama Pemesan -->
+      <ion-item lines="full">
+        <ion-input
+          label="Nama Pemesan"
+          labelPlacement="floating"
+          type="text"
+          [(ngModel)]="customerName"
+          placeholder="Masukkan nama pelanggan"
+          required
+        ></ion-input>
+      </ion-item>
+
+      <!-- Input Metode Pembayaran -->
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-select
+          label="Metode Pembayaran"
+          labelPlacement="floating"
+          placeholder="Pilih metode"
+          [(ngModel)]="paymentMethod"
+          required
+        >
+          <!-- Nilai-nilai ini digunakan oleh cart.page.ts untuk menentukan payment_status -->
+          <ion-select-option value="Tunai">Tunai (Cash)</ion-select-option>
+          <ion-select-option value="Transfer">Transfer Bank</ion-select-option>
+          <ion-select-option value="QRIS">QRIS / E-Wallet</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- KONTEN BERSYARAT BERDASARKAN METODE PEMBAYARAN -->
+      <div
+        *ngIf="paymentMethod && paymentMethod !== 'Tunai'"
+        class="ion-padding-top"
+      >
+        <!-- Tampilan untuk TRANSFER -->
+        <ion-card lines="none" *ngIf="paymentMethod === 'Transfer'">
+          <ion-card-header>
+            <ion-label color="primary">Detail Pembayaran Transfer</ion-label>
+          </ion-card-header>
+          <ion-item>
+            <ion-label class="ion-text-wrap">
+              <h2>Bank XYZ - 1234 5678 9000 123</h2>
+              <p>Atas Nama: **[Nama Bisnis Anda]**</p>
+              <p class="ion-padding-top">
+                Silakan transfer sejumlah **<b>{{ total | currency: "Rp " }}</b
+                >** dan konfirmasi pembayaran Anda ke kasir.
+              </p>
+            </ion-label>
+          </ion-item>
+        </ion-card>
+
+        <!-- Tampilan untuk QRIS -->
+        <div
+          *ngIf="paymentMethod === 'QRIS'"
+          class="ion-text-center ion-padding-vertical"
+        >
+          <ion-card-header class="ion-text-center">
+            <ion-label color="primary">Scan QRIS untuk Pembayaran</ion-label>
+          </ion-card-header>
+
+          <!-- Placeholder QR Code Image -->
+          <img
+            src="https://placehold.co/200x200/004C99/FFFFFF?text=QRIS+CODE"
+            alt="QRIS Payment Code"
+            class="qr-code-img"
+          />
+          <p class="ion-padding-bottom">
+            Pastikan jumlah yang dibayarkan adalah **<b
+              >{{ total | currency: "Rp " }}</b
+            >**
+          </p>
+        </div>
+      </div>
+      <!-- END KONTEN BERSYARAT -->
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<!-- Footer dengan Total dan Checkout Button (Hanya Muncul Jika items.length > 0) -->
+<ion-footer *ngIf="items.length > 0">
+  <ion-toolbar>
+    <ion-row class="ion-align-items-center ion-padding-horizontal">
+      <ion-col size="6">
+        <ion-text color="dark">
+          <p class="ion-no-margin">Subtotal:</p>
+          <h2 class="ion-no-margin">{{ total | currency: "Rp " }}</h2>
+        </ion-text>
+      </ion-col>
+      <ion-col size="6">
+        <ion-button
+          expand="block"
+          color="success"
+          (click)="checkout()"
+          [disabled]="isLoading || customerName.trim() === '' || paymentMethod.trim() === ''"
+        >
+          <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+          <span *ngIf="!isLoading">Checkout (Bayar)</span>
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-toolbar>
+</ion-footer>

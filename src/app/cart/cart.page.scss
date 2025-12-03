@@ -1,0 +1,17 @@
+.qty {
+    display: inline-block;
+    min-width: 24px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.qr-code-img {
+    max-width: 200px; /* Diperkecil dari 250px */
+    width: 70%; /* Diperkecil dari 80% */
+    height: auto;
+    margin: 10px auto; /* Margin vertikal diperkecil */
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd; /* Tambahkan border tipis agar lebih terlihat */
+}
